@@ -9,7 +9,7 @@ SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 CERTS_DIR="$SCRIPT_DIR/certs"
 mkdir -p "$CERTS_DIR"
 
-CERT_NAME="JioFiberB2BUA"
+CERT_NAME="LocalLAN_RootCA"
 
 echo "====================================================================="
 echo "   JioFiber SIP B2BUA - Native TLS Certificate Generator"
@@ -57,8 +57,8 @@ prompt = no
 
 [req_distinguished_name]
 C = IN
-O = JioFiberB2BUA
-CN = JioFiberB2BUA
+O = LocalLAN_RootCA
+CN = LocalLAN_RootCA
 
 [v3_ca]
 basicConstraints = critical, CA:TRUE
@@ -103,7 +103,7 @@ done
 
 # DNS names — always valid regardless of IP
 DIDX=1
-for DNS_NAME in "JioFiberB2BUA" "jiofiber-b2bua" "localhost" "br.wln.ims.jio.com" "$LAN_IP"; do
+for DNS_NAME in "LocalLAN_RootCA" "jiofiber-b2bua" "localhost" "br.wln.ims.jio.com" "$LAN_IP"; do
     echo "DNS.$DIDX = $DNS_NAME" >> "$CNF_FILE"
     DIDX=$((DIDX+1))
 done

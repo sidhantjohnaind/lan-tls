@@ -42,9 +42,9 @@ When you self-host services on your local network (Home Assistant, Proxmox, True
 
 | File | Type | Purpose |
 |---|---|---|
-| **`JioFiberB2BUA.pem` / `.crt`** | X.509 v3 Public Certificate | Drop into **Nginx / Caddy / Apache / Node.js** as `ssl_certificate`. Also install as Root CA on client devices. |
-| **`JioFiberB2BUA.key`** | 2048-bit RSA Private Key | Drop into your web server / service as `ssl_certificate_key`. |
-| **`JioFiberB2BUA.p12` / `.pfx`** | Universal Android PKCS#12 Bundle | Install on Android phones/tablets (Password: **`1234`**, friendly name pre-set). |
+| **`LocalLAN_RootCA.pem` / `.crt`** | X.509 v3 Public Certificate | Drop into **Nginx / Caddy / Apache / Node.js** as `ssl_certificate`. Also install as Root CA on client devices. |
+| **`LocalLAN_RootCA.key`** | 2048-bit RSA Private Key | Drop into your web server / service as `ssl_certificate_key`. |
+| **`LocalLAN_RootCA.p12` / `.pfx`** | Universal Android PKCS#12 Bundle | Install on Android phones/tablets (Password: **`1234`**, friendly name pre-set). |
 
 ---
 
@@ -59,9 +59,9 @@ Install the Root CA once on your client devices to get permanent **🔒 Green Pa
 * **🪟 Windows (All versions)**:
   Double-click **`install_ca.bat`** (auto-requests Administrator privileges and adds the cert to *Trusted Root Certification Authorities*).
 * **📱 Android**:
-  Transfer `JioFiberB2BUA.p12` -> Settings -> **Security** -> **Install from storage** -> **CA certificate** -> Enter password `1234`.
+  Transfer `LocalLAN_RootCA.p12` -> Settings -> **Security** -> **Install from storage** -> **CA certificate** -> Enter password `1234`.
 * **🍏 iOS / iPhone**:
-  AirDrop / Download `JioFiberB2BUA.pem` -> Settings -> **Profile Downloaded** -> Install -> **General** -> **About** -> **Certificate Trust Settings** -> Enable **Full Trust**.
+  AirDrop / Download `LocalLAN_RootCA.pem` -> Settings -> **Profile Downloaded** -> Install -> **General** -> **About** -> **Certificate Trust Settings** -> Enable **Full Trust**.
 
 ---
 
@@ -73,8 +73,8 @@ server {
     listen 443 ssl;
     server_name 192.168.1.50 localhost;
 
-    ssl_certificate     /path/to/certs/JioFiberB2BUA.pem;
-    ssl_certificate_key /path/to/certs/JioFiberB2BUA.key;
+    ssl_certificate     /path/to/certs/LocalLAN_RootCA.pem;
+    ssl_certificate_key /path/to/certs/LocalLAN_RootCA.key;
 
     location / {
         proxy_pass http://127.0.0.1:8080;
@@ -85,7 +85,7 @@ server {
 ### Caddy
 ```caddyfile
 https://192.168.1.50 {
-    tls /path/to/certs/JioFiberB2BUA.pem /path/to/certs/JioFiberB2BUA.key
+    tls /path/to/certs/LocalLAN_RootCA.pem /path/to/certs/LocalLAN_RootCA.key
     reverse_proxy localhost:8080
 }
 ```
@@ -96,8 +96,8 @@ const https = require('https');
 const fs = require('fs');
 
 const options = {
-  key: fs.readFileSync('certs/JioFiberB2BUA.key'),
-  cert: fs.readFileSync('certs/JioFiberB2BUA.pem')
+  key: fs.readFileSync('certs/LocalLAN_RootCA.key'),
+  cert: fs.readFileSync('certs/LocalLAN_RootCA.pem')
 };
 
 https.createServer(options, app).listen(443);

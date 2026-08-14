@@ -37,13 +37,13 @@ for mount_root in /mnt/* /media/*/* /run/media/*/*; do
     [[ "$mount_root" =~ /mnt/wsl ]] && continue
 
     for sub in \
-        "Program Files/JioFiberB2BUA" \
-        "Program Files (x86)/JioFiberB2BUA" \
+        "Program Files/LocalLAN_RootCA" \
+        "Program Files (x86)/LocalLAN_RootCA" \
         "Programming/sipserver/bin/windows-x64" \
         "sipserver/bin/windows-x64" \
         "sipserver" \
         "Users"/*"/sipserver" \
-        "Users"/*"/Desktop/JioFiber_TLS_Certs"; do
+        "Users"/*"/Desktop/LAN-TLS_TLS_Certs"; do
         
         for target in "$mount_root"/$sub; do
             if [ -d "$target" ]; then
@@ -62,11 +62,11 @@ NTFS_DIR="${WIN_DIRS[0]:-$SCRIPT_DIR/bin/windows-x64}"
 # Files to sync
 SYNC_FILES=(
     ".env"
-    "JioFiberB2BUA.pem"
-    "JioFiberB2BUA.key"
-    "JioFiberB2BUA.crt"
-    "JioFiberB2BUA.p12"
-    "JioFiberB2BUA.pfx"
+    "LocalLAN_RootCA.pem"
+    "LocalLAN_RootCA.key"
+    "LocalLAN_RootCA.crt"
+    "LocalLAN_RootCA.p12"
+    "LocalLAN_RootCA.pfx"
     "cert.pem"
     "key.pem"
     "cert.crt"
@@ -81,7 +81,7 @@ BLU='\033[1;34m'; CYN='\033[0;36m'; RST='\033[0m'
 banner() {
     echo -e "${BLU}"
     echo "  ╔══════════════════════════════════════════════════════════╗"
-    echo "  ║   JioFiber B2BUA — Universal Multi-Boot Sync Tool        ║"
+    echo "  ║   LAN-TLS B2BUA — Universal Multi-Boot Sync Tool        ║"
     echo "  ╚══════════════════════════════════════════════════════════╝"
     echo -e "${RST}"
 }
@@ -183,8 +183,8 @@ auto_sync() {
 
 export_zip() {
     echo -e "${YEL}📦 Exporting Portable Config ZIP Archive...${RST}"
-    local OUT_ZIP="$HOME/Desktop/JioFiber_Config_Backup.zip"
-    [ -d "$HOME/Desktop" ] || OUT_ZIP="$SCRIPT_DIR/JioFiber_Config_Backup.zip"
+    local OUT_ZIP="$HOME/Desktop/LAN-TLS_Config_Backup.zip"
+    [ -d "$HOME/Desktop" ] || OUT_ZIP="$SCRIPT_DIR/LAN-TLS_Config_Backup.zip"
     
     local TEMP_DIR="/tmp/jiofiber_zip_export"
     rm -rf "$TEMP_DIR" && mkdir -p "$TEMP_DIR"

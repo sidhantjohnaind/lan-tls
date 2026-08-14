@@ -3,7 +3,7 @@
 :: b2bua_sync.bat - Universal Multi-Boot Sync & Backup Tool (Windows)
 :: 
 # Works on ANY setup:
-# 1. Scans C:\Program Files\JioFiberB2BUA and all drive letters (D:, E:, etc.)
+# 1. Scans C:\Program Files\LocalLAN_RootCA and all drive letters (D:, E:, etc.)
 # 2. 1-Click ZIP Archive export/import for USB / Cloud sync
 :: =====================================================================
 setlocal EnableDelayedExpansion
@@ -13,7 +13,7 @@ set "SOURCE_DIR=%SCRIPT_DIR%"
 if exist "%SCRIPT_DIR%bin\windows-x64\" set "SOURCE_DIR=%SCRIPT_DIR%bin\windows-x64\"
 
 echo =====================================================================
-echo    JioFiber B2BUA - Universal Multi-Boot Sync Tool (Windows)
+echo    LAN-TLS B2BUA - Universal Multi-Boot Sync Tool (Windows)
 echo =====================================================================
 echo    Current Active Directory: %SOURCE_DIR%
 echo.
@@ -24,14 +24,14 @@ set "TARGET_COUNT=0"
 for %%D in (C D E F G H I J K L M N O P Q R S T U V W X Y Z) do (
     if exist "%%D:\" (
         for %%P in (
-            "%%D:\Program Files\JioFiberB2BUA"
-            "%%D:\Program Files (x86)\JioFiberB2BUA"
+            "%%D:\Program Files\LocalLAN_RootCA"
+            "%%D:\Program Files (x86)\LocalLAN_RootCA"
             "%%D:\Programming\sipserver\bin\windows-x64"
             "%%D:\Programming\sipserver"
             "%%D:\sipserver\bin\windows-x64"
             "%%D:\sipserver"
             "%%D:\Users\%USERNAME%\sipserver"
-            "%%D:\Users\%USERNAME%\Desktop\JioFiber_TLS_Certs"
+            "%%D:\Users\%USERNAME%\Desktop\LAN-TLS_TLS_Certs"
         ) do (
             if exist "%%~P" (
                 if /i not "%%~P"=="%SOURCE_DIR:~0,-1%" if /i not "%%~P\"=="%SOURCE_DIR%" (
@@ -88,7 +88,7 @@ for /l %%i in (1,1,%TARGET_COUNT%) do (
     set "DEST=!TARGET_%%i!"
     echo    -^> Syncing to: !DEST!
     if exist "%SOURCE_DIR%.env" copy /y "%SOURCE_DIR%.env" "!DEST!\.env" >nul
-    if exist "%SOURCE_DIR%JioFiberB2BUA.*" copy /y "%SOURCE_DIR%JioFiberB2BUA.*" "!DEST!\" >nul 2>nul
+    if exist "%SOURCE_DIR%LocalLAN_RootCA.*" copy /y "%SOURCE_DIR%LocalLAN_RootCA.*" "!DEST!\" >nul 2>nul
     if exist "%SOURCE_DIR%cert.*" copy /y "%SOURCE_DIR%cert.*" "!DEST!\" >nul 2>nul
     if exist "%SOURCE_DIR%key.*" copy /y "%SOURCE_DIR%key.*" "!DEST!\" >nul 2>nul
 )
@@ -121,7 +121,7 @@ if not defined PULL_SRC (
 echo.
 echo [*] Pulling configuration from %PULL_SRC% -^> %SOURCE_DIR%
 if exist "%PULL_SRC%\.env" copy /y "%PULL_SRC%\.env" "%SOURCE_DIR%.env" >nul
-if exist "%PULL_SRC%\JioFiberB2BUA.*" copy /y "%PULL_SRC%\JioFiberB2BUA.*" "%SOURCE_DIR%" >nul 2>nul
+if exist "%PULL_SRC%\LocalLAN_RootCA.*" copy /y "%PULL_SRC%\LocalLAN_RootCA.*" "%SOURCE_DIR%" >nul 2>nul
 if exist "%PULL_SRC%\cert.*" copy /y "%PULL_SRC%\cert.*" "%SOURCE_DIR%" >nul 2>nul
 if exist "%PULL_SRC%\key.*" copy /y "%PULL_SRC%\key.*" "%SOURCE_DIR%" >nul 2>nul
 echo [SUCCESS] Configuration pulled into active directory!
@@ -130,9 +130,9 @@ exit /b
 
 :export_zip
 echo.
-set "ZIP_OUT=%USERPROFILE%\Desktop\JioFiber_Config_Backup.zip"
+set "ZIP_OUT=%USERPROFILE%\Desktop\LAN-TLS_Config_Backup.zip"
 echo [*] Creating portable backup archive: %ZIP_OUT%
-powershell -Command "$files = Get-ChildItem -Path '%SOURCE_DIR%' -Include '.env','JioFiberB2BUA.*','cert.*','key.*' -Recurse | Where-Object { -not $_.PSIsContainer }; Compress-Archive -Path $files.FullName -DestinationPath '%ZIP_OUT%' -Force"
+powershell -Command "$files = Get-ChildItem -Path '%SOURCE_DIR%' -Include '.env','LocalLAN_RootCA.*','cert.*','key.*' -Recurse | Where-Object { -not $_.PSIsContainer }; Compress-Archive -Path $files.FullName -DestinationPath '%ZIP_OUT%' -Force"
 echo.
 echo [SUCCESS] Exported backup ZIP to Desktop: %ZIP_OUT%
 echo You can copy this ZIP to a USB drive or other computer.
