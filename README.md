@@ -123,3 +123,25 @@ If you dual-boot between Linux and Windows or need to move credentials to anothe
 ## 📄 License
 
 MIT License — see [LICENSE](LICENSE)
+
+---
+
+## 🔐 Security & Privacy Architecture (How Encryption Works)
+
+A common question is: *“If all my local devices trust the same Root CA certificate, can one device spy on another?”*
+
+**Answer: No! Every connection uses an independent, unique encryption key.**
+
+```
+📱 Phone A (Client)   ──[ Unique Session Key #1 (AES-256-GCM) ]──►  💻 Server
+💻 Laptop B (Client)  ──[ Unique Session Key #2 (AES-256-GCM) ]──►  💻 Server
+📺 Smart TV (Client)  ──[ Unique Session Key #3 (AES-256-GCM) ]──►  💻 Server
+```
+
+1. **Certificate = ID Card (Authentication Only)**:
+   * The Root CA / Server Certificate is only used to verify the server's identity during the initial TLS handshake. It is **never** used to encrypt the actual data stream.
+2. **Ephemeral Key Exchange (ECDHE)**:
+   * During every connection handshake, the client and server negotiate a **temporary, unique symmetric session key** (e.g. `AES-256-GCM` or `ChaCha20-Poly1305`).
+3. **Perfect Forward Secrecy (PFS)**:
+   * Even if someone captures all raw Wi-Fi packets, they cannot decrypt any traffic. Session keys exist only in volatile RAM for the duration of that specific connection and are destroyed immediately upon disconnect.
+
